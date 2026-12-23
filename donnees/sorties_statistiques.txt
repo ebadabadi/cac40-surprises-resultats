@@ -1,0 +1,114 @@
+Nombre d'événements : 14
+
+=== Test Z du cours (par événement), fenêtre [J-1;J+1] ===
+         societe     periode         J0  surprise_pct  CAR_m1_p1  sigma_bruit       Z  significatif_5pct
+Société Générale     T2 2025 2025-07-31       21.8500     0.0868       0.0167  2.9973               True
+          Safran     S1 2025 2025-07-31        5.0200     0.0359       0.0131  1.5801              False
+          Airbus     T3 2025 2025-10-30       11.4900     0.0387       0.0108  2.0715               True
+     BNP Paribas     T4 2025 2026-02-05       11.4400     0.0023       0.0145  0.0914              False
+     Air Liquide Annuel 2025 2026-02-20        0.0700     0.0342       0.0089  2.2205               True
+          Thales     T1 2026 2026-04-21        0.9500    -0.0549       0.0199 -1.5914              False
+          Kering     S1 2026 2026-07-29        6.4700     0.1835       0.0222  4.7715               True
+         Renault     S1 2026 2026-07-30        6.8000    -0.0013       0.0189 -0.0398              False
+Société Générale     T2 2026 2026-07-30       11.8800     0.0502       0.0186  1.5601              False
+        Bouygues     S1 2026 2026-07-30        6.8300     0.0433       0.0108  2.3231               True
+     BNP Paribas     T3 2026 2026-10-28        7.0000     0.0088       0.0110  0.4612              False
+   TotalEnergies     T3 2026 2026-10-29        2.2500     0.0186       0.0175  0.6133              False
+         Renault     T3 2026 2026-10-29        1.8400     0.0560       0.0213  1.5165              False
+Société Générale     T3 2026 2026-10-30       16.6700    -0.0272       0.0152 -1.0333              False
+Événements significatifs à 5 % : 5/14 (dont positifs : 5)
+
+=== Statistiques descriptives des RA et CAR (en %) ===
+              count   mean  mediane    std     min     max  part_positifs
+RA_Jm1         14.0  0.666    0.565  1.333  -2.088   3.396          0.714
+RA_J0          14.0  3.338    3.002  5.388  -4.781  17.503          0.786
+RA_Jp1         14.0 -0.612   -0.405  1.133  -2.821   0.988          0.214
+CAR_m1_p1      14.0  3.393    3.507  5.602  -5.494  18.355          0.786
+CAR_mm_m1_p1   14.0  3.233    3.670  5.927  -6.966  17.888          0.714
+CAR_m1_p5      14.0  2.915    3.288  6.240  -9.379  14.097          0.786
+CAR_p2_p10     14.0 -0.956   -0.209  4.564 -10.538   4.883          0.500
+CAR_m10_m2     14.0 -0.915   -0.965  3.539  -6.739   5.644          0.357
+
+=== Tests sur le CAR moyen (coupe transversale) ===
+Robustesse - sans le CAR le plus élevé : CAR moyen = 2.242 %, t = 2.167, p unilatérale = 0.0255
+                         fenetre  CAR_moyen_pct  IC95_bas  IC95_haut  t_student  p_bilaterale  p_unilaterale_hausse  p_wilcoxon
+                            [J0]         3.3382    0.2270     6.4494     2.3180        0.0374                0.0187      0.0245
+               [J-1;J+1] (cours)         3.3927    0.1581     6.6273     2.2659        0.0412                0.0206      0.0245
+      [J-1;J+1] modèle de marché         3.2328   -0.1893     6.6550     2.0409        0.0621                0.0311      0.0785
+                       [J-1;J+5]         2.9147   -0.6880     6.5174     1.7478        0.1041                0.0520      0.1040
+[J+2;J+10] (dérive post-annonce)        -0.9561   -3.5915     1.6792    -0.7838        0.4472                0.7764      0.6257
+[J-10;J-2] (fuite avant annonce)        -0.9148   -2.9580     1.1284    -0.9673        0.3511                0.8245      0.3258
+
+Z agrégé (somme des Z / racine(N)) sur [J-1;J+1] : 4.688  -> p bilatérale = 0.0000
+
+=== Régression CAR[J-1;J+1] = a + b x surprise(%) ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              CAR_m1_p1   R-squared:                       0.016
+Model:                            OLS   Adj. R-squared:                 -0.066
+Method:                 Least Squares   F-statistic:                    0.1937
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.668
+Time:                        09:53:08   Log-Likelihood:                -43.359
+No. Observations:                  14   AIC:                             90.72
+Df Residuals:                      12   BIC:                             92.00
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+================================================================================
+                   coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------
+const            2.4975      2.555      0.978      0.348      -3.068       8.063
+surprise_pct     0.1134      0.258      0.440      0.668      -0.448       0.674
+==============================================================================
+Omnibus:                       10.028   Durbin-Watson:                   2.882
+Prob(Omnibus):                  0.007   Jarque-Bera (JB):                6.076
+Skew:                           1.185   Prob(JB):                       0.0479
+Kurtosis:                       5.190   Cond. No.                         16.5
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+Corrélation de Pearson : r = 0.126 (p = 0.668) ; Spearman : rho = 0.134 (p = 0.648)
+
+=== Contrôle du biais de guidance : CAR = a + b x surprise + c x (guidance relevée) ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:              CAR_m1_p1   R-squared:                       0.024
+Model:                            OLS   Adj. R-squared:                 -0.154
+Method:                 Least Squares   F-statistic:                    0.1344
+Date:                Sat, 05 Dec 2026   Prob (F-statistic):              0.876
+Time:                        09:53:08   Log-Likelihood:                -43.302
+No. Observations:                  14   AIC:                             92.60
+Df Residuals:                      11   BIC:                             94.52
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+====================================================================================
+                       coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------------
+const                2.4052      2.675      0.899      0.388      -3.483       8.293
+surprise_pct         0.0745      0.298      0.250      0.807      -0.580       0.729
+guidance_relevee     1.1170      3.728      0.300      0.770      -7.089       9.323
+==============================================================================
+Omnibus:                       12.240   Durbin-Watson:                   2.916
+Prob(Omnibus):                  0.002   Jarque-Bera (JB):                8.327
+Skew:                           1.366   Prob(JB):                       0.0156
+Kurtosis:                       5.610   Cond. No.                         23.3
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+              count   mean  median
+guidance                          
+confirmée         7  3.786   3.421
+non indiquée      2 -0.434  -0.434
+relevée           5  4.372   4.331
+
+=== Volumes : volume J0 / volume moyen des 120 jours ===
+count    14.00
+mean      1.73
+std       0.71
+min       0.97
+25%       1.31
+50%       1.55
+75%       1.90
+max       3.83
+Test t sur log(volume J0 / moyenne) = 0 : t = 5.271, p bilatérale = 0.0002
