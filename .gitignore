@@ -1,0 +1,4 @@
+# Cours Euronext : non publiés (conditions de rediffusion)
+donnees/brut_euronext/*.csv
+donnees/cours_quotidiens_actions_cac40.csv
+__pycache__/
